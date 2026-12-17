@@ -1,6 +1,6 @@
 # 本机工具与职映开发技能
 
-四个技能分别安装。选中一个目录即可，彼此无需一同启用。
+七个技能分别安装。选中一个目录即可，彼此无需一同启用。
 
 | 用途 | 安装目录 | 使用前要知道 |
 | --- | --- | --- |
@@ -8,6 +8,15 @@
 | 核对获授权的应用版本 | [rea-local](skills/rea-local/) | 依赖单独安装的官方技能和本机工具，沿用原有授权范围。 |
 | 为求职产品准备需求和交付资料 | [zhiying-site-builder](skills/zhiying-site-builder/) | 包含需求、设计、架构和验收模板。 |
 | 演练六阶段网页开发流程 | [zhiying-webdev](skills/zhiying-webdev/) | 原 zhiying-webdev-skill 中声明的技能名。Python 原型只演示流程状态，未接入生成与部署服务。 |
+
+## 独立模块与案例
+
+各目录保留自己的源码、使用说明及许可。请在所选子目录中安装依赖、运行或测试，避免混用环境和本地数据。 安装技能时单独复制对应目录，保留原名和全部参考文件。
+
+- [agent-work-boundaries](skills/agent-work-boundaries/)　Agent 工作边界：项目记录、交接摘要与独立协作的可核验工作流。
+- [client-intelligence-platform](skills/client-intelligence-platform/)　客户资讯平台定制Skill：从需求到本地资讯网站的工作流与交付资料预检。
+- [plainspoken-undercurrent](skills/plainspoken-undercurrent/)　中文叙事修订Skill与零依赖表层文本分析器，保留事实和创作边界。
+
 
 ## 安装一个技能
 

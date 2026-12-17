@@ -1,0 +1,4 @@
+interface:
+  display_name: "朴素潜流改稿"
+  short_description: "用白描、复义意象与克制节奏提升原创文章的情绪穿透力"
+  default_prompt: "使用 $plainspoken-undercurrent 诊断并优化这篇文章，保留事实和我的个人声音。"
