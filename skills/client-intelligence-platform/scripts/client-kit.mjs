@@ -202,8 +202,14 @@ export function validateKit(target, { ready = false, now = Date.now() } = {}) {
   gate(enabled > 0, '尚无启用的信息源');
   gate([...ids].every((id) => covered.has(id)), '部分主题没有启用来源覆盖');
   gate(estimatedCost <= budgets.sourceMonthlyLimit, '来源预计月费超过客户来源预算');
+  const pendingByOwner = {sources:[], acceptance:[], automation:[]};
+  for (const item of pending) {
+    const owner = /调度|定时|自动化|scheduled/.test(item) ? 'automation'
+      : /来源|源|采集|授权|许可|主题|订阅/.test(item) ? 'sources' : 'acceptance';
+    pendingByOwner[owner].push(item);
+  }
   const status = errors.length ? 'document_precheck_failed' : ready ? 'document_precheck_ok' : pending.length ? 'draft_with_pending' : 'draft_structure_ok';
-  return { ok: errors.length === 0, status, deploymentVerified: false, mode: ready ? 'ready' : 'draft', errors, pending, note: '仅离线资料预检，不证明联网、许可证、费用估算或证据内容真实。' };
+  return { ok: errors.length === 0, status, deploymentVerified: false, mode: ready ? 'ready' : 'draft', errors, pending, pendingByOwner, note: '仅离线资料预检，不证明联网、许可证、费用估算或证据内容真实。' };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

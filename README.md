@@ -27,3 +27,7 @@
 已安装的独立副本仍可继续使用。使用旧仓库地址的安装脚本需要更新为当前仓库及上表对应子目录。原四项技能与本轮新增的三项技能分开安装，许可和来源说明按目录保留。根目录采用 MIT 许可，外部依赖和第三方资料以各自许可为准。
 
 [迁移版本与 Git 目录校验值](SOURCES.md)
+
+## 七组复核入口
+
+范围检查命令新增 handoff，客户清单预检新增 pendingByOwner，叙事报告新增 occurrences。职映原型可运行 `python skills/zhiying-webdev/src/index.py --practice-missing tests`。另见 [命令选择](skills/cli-anything-local/review.md)、[版本核对](skills/rea-local/review.md)、[十张模板的共同旅程](skills/zhiying-site-builder/review.md)。

@@ -134,7 +134,8 @@ def rounded_ratio(part: int, whole: int) -> float:
 
 def analyze(text: str, repeat_limit: int) -> dict[str, object]:
     paragraphs = split_paragraphs(text)
-    sentences = split_sentences(text)
+    indexed = [(n, s) for n, p in enumerate(paragraphs, 1) for s in split_sentences(p)]
+    sentences = [s for _, s in indexed]
     lengths = [visible_length(sentence) for sentence in sentences]
     visible_chars = visible_length(text)
 
@@ -143,8 +144,14 @@ def analyze(text: str, repeat_limit: int) -> dict[str, object]:
         for sentence, length in zip(sentences, lengths)
         if 0 < length <= repeat_limit
     )
+    contexts = collections.defaultdict(list)
+    for i, (paragraph, sentence) in enumerate(indexed):
+        if short_counter[sentence] > 1:
+            contexts[sentence].append({"paragraph": paragraph,
+                "previous": sentences[i-1] if i else "",
+                "next": sentences[i+1] if i+1 < len(sentences) else ""})
     repeated = [
-        {"sentence": sentence, "count": count}
+        {"sentence": sentence, "count": count, "occurrences": contexts[sentence]}
         for sentence, count in short_counter.most_common()
         if count > 1
     ]
@@ -257,7 +264,9 @@ def render_markdown(result: dict[str, object]) -> str:
     if repeated:
         lines.extend(["", "## 重复短句", ""])
         for item in repeated:
-            lines.append(f"- {item['count']} 次：{item['sentence']}")
+            lines.append(f"- {item['count']} 次 · {item['sentence']}")
+            for hit in item["occurrences"]:
+                lines.append(f"  - 第 {hit['paragraph']} 段 · {hit['previous']} 【{item['sentence']}】 {hit['next']}")
 
     for heading, key in (
         ("显性情绪词", "explicit_emotion_terms"),

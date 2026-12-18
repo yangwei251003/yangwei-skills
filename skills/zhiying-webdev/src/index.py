@@ -259,7 +259,19 @@ def main():
     parser.add_argument("--requirement", help="需求文档文件路径")
     parser.add_argument("--design", help="设计文档文件路径")
 
+    parser.add_argument('--practice-missing',choices=['requirements','design','code','tests','review','none'],
+                        help='Remove one fictional receipt; no real deployment')
     args = parser.parse_args()
+    if args.practice_missing:
+        gates = [('requirements','回到需求'),('design','回到设计'),('code','回到开发'),
+                 ('tests','回到测试'),('review','等待人工复核')]
+        for key, label in gates:
+            if args.practice_missing == key:
+                print('模拟阻塞 · 缺少 '+key+' · '+label+' · 未部署')
+                return
+            print('样例材料齐备 · '+key)
+        print('演练结束 · 仅材料齐备，未执行部署')
+        return
 
     app = ZhiYingWebDev(requirement_path=args.requirement, design_path=args.design)
 

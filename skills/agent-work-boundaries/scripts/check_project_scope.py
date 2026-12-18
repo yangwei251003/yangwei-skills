@@ -73,9 +73,12 @@ def main() -> int:
     try:
         result = check_scope(args.project_root, args.target, args.anchor)
     except (OSError, ScopeError) as exc:
-        print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+        handoff = {"anchor": args.anchor, "allowed_target": None, "reason": str(exc)}
+        print(json.dumps({"ok": False, "error": str(exc), "handoff": handoff}, ensure_ascii=False), file=sys.stderr)
         return 2
-    print(json.dumps({"ok": True, **result}, ensure_ascii=False))
+    handoff = {"anchor": str(Path(result['anchor']).relative_to(result['project_root'])) if result.get('anchor') else None,
+               "allowed_target": result['relative_target'], "reason": None}
+    print(json.dumps({"ok": True, "handoff": handoff, **result}, ensure_ascii=False))
     return 0
 
 
